@@ -1,0 +1,123 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.encabezado {}
+.titulo { font-size: 18px; font-weight: 700; color: var(--texto); }
+.sub { font-size: 13px; color: var(--texto-claro); margin-top: 2px; }
+
+/* KPI Cards */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.kpiCard {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpiTitulo {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texto-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kpiValorRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.kpiValor {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kpiUnidad {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.kpiDesc {
+  font-size: 11px;
+  color: var(--texto-claro);
+  margin-top: 2px;
+}
+
+/* Gráficas */
+.graficas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grafica {
+  padding: 18px;
+}
+
+.graficaTitulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 14px;
+}
+
+/* Tooltip personalizado */
+.tooltip {
+  background: var(--texto);
+  color: #fff;
+  border-radius: 6px;
+  padding: 7px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tooltipLabel { font-size: 11px; opacity: 0.7; }
+.tooltipValor { font-size: 16px; font-weight: 700; }
+
+/* Tabla */
+.tabla { padding: 18px; }
+
+.tableBase {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tableBase th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texto-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tableBase td {
+  padding: 10px 12px;
+  color: var(--texto);
+  border-bottom: 1px solid var(--borde);
+}
+
+.tableBase tr:last-child td { border-bottom: none; }
+.tableBase tr:hover td { background: var(--fondo); }
+
+@media (max-width: 1100px) {
+  .kpiGrid { grid-template-columns: repeat(2, 1fr); }
+  .graficas { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,115 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  background: var(--superficie);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-md);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 4px; }
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--borde);
+  position: sticky;
+  top: 0;
+  background: var(--superficie);
+  z-index: 1;
+}
+
+.titulo {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.cerrar {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--texto-suave);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.cerrar:hover { background: var(--borde); }
+
+.form {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.inputError { border-color: var(--alta) !important; }
+
+.error {
+  font-size: 11px;
+  color: var(--alta);
+}
+
+.prioridades { display: flex; gap: 6px; }
+
+.prioBtn {
+  flex: 1;
+  padding: 7px 8px;
+  border-radius: var(--radio);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  transition: all 0.15s;
+}
+
+.prioAlta:hover, .prioAlta.prioBtnActivo { background: var(--alta-bg); color: var(--alta); border-color: var(--alta); }
+.prioMedia:hover, .prioMedia.prioBtnActivo { background: var(--media-bg); color: var(--media); border-color: var(--media); }
+.prioBaja:hover, .prioBaja.prioBtnActivo { background: var(--baja-bg); color: var(--baja); border-color: var(--baja); }
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--borde);
+  margin-top: 4px;
+}
