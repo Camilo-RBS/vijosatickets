@@ -2,13 +2,16 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  height: 100%;
-  overflow-y: auto;
 }
 
-.encabezado {}
+.encabezado { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .titulo { font-size: 18px; font-weight: 700; color: var(--texto); }
 .sub { font-size: 13px; color: var(--texto-claro); margin-top: 2px; }
+
+.selectorWrap { display: flex; flex-direction: column; gap: 3px; min-width: 220px; }
+.selectorLabel { font-size: 11px; font-weight: 600; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.04em; }
+.selector { font-size: 13px; }
+.selectorFijo { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--texto); }
 
 .resumen {
   display: flex;
@@ -40,17 +43,15 @@
 
 .columnas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  flex: 1;
-  min-height: 0;
+  align-items: start;
 }
 
 .columna {
   background: var(--superficie);
   border-radius: var(--radio-lg);
   border: 1px solid var(--borde);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -72,8 +73,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1;
-  overflow-y: auto;
 }
 
 .columnaVacio {
@@ -115,9 +114,20 @@
   gap: 4px;
   font-size: 11px;
   color: var(--texto-claro);
+  margin-bottom: 6px;
 }
 
+.tarjetaVencida { border-left: 3px solid var(--critica) !important; }
+
+.tarjetaCode { font-size: 10px; font-weight: 700; color: var(--texto-claro); letter-spacing: 0.05em; }
+
+.tarjetaFooter { display: flex; align-items: center; justify-content: space-between; }
+.tarjetaArea { font-size: 10px; color: var(--texto-claro); background: var(--fondo); padding: 2px 6px; border-radius: 4px; }
+.tarjetaDias { font-size: 11px; color: var(--texto-claro); }
+
 .diasAlerta { color: var(--alta); font-weight: 600; }
+
+.modalCuerpo { flex: 1; overflow-y: auto; }
 
 /* Modal */
 .overlay {

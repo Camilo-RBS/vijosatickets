@@ -49,49 +49,50 @@
   text-transform: uppercase;
 }
 
-.rolSelector {
+.sesion {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 14px;
 }
 
-.rolLabel {
-  font-size: 12px;
-  color: rgba(255,255,255,0.6);
-  white-space: nowrap;
-}
-
-.roles {
+.usuarioInfo {
   display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
 
-.rolBtn {
-  padding: 4px 10px;
+.usuarioNombre {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+}
+
+.rolBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.55);
+  line-height: 1;
+}
+
+.logoutBtn {
+  padding: 6px 14px;
   border-radius: 6px;
   font-size: 12px;
-  font-weight: 500;
-  background: rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
   transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
 }
-.rolBtn:hover {
-  background: rgba(255,255,255,0.18);
+.logoutBtn:hover {
+  background: rgba(255,255,255,0.22);
   color: #fff;
-}
-.rolActivo {
-  background: var(--secundario) !important;
-  color: #fff !important;
-}
-
-.usuario {
-  font-size: 12px;
-  color: rgba(255,255,255,0.5);
-  padding-left: 6px;
-  border-left: 1px solid rgba(255,255,255,0.15);
 }
 
 .nav {

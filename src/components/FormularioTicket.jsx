@@ -1,15 +1,9 @@
 import { useState } from 'react'
-import { PRIORIDADES, SEDES, AREAS, TIPOS_EQUIPO } from '../models/ticketModel'
+import { SEDES, AREAS, TIPOS_TICKET } from '../models/ticketModel'
 import styles from './FormularioTicket.module.css'
 
 const campoVacio = {
-  titulo: '',
-  descripcion: '',
-  prioridad: PRIORIDADES.MEDIA,
-  sede: '',
-  area: '',
-  equipo: '',
-  solicitante: '',
+  titulo: '', descripcion: '', sede: '', area: '', equipo: '', tipo: 'Correctivo', solicitante: '',
 }
 
 export default function FormularioTicket({ usuarioActual, onCrear, onCancelar }) {
@@ -27,7 +21,7 @@ export default function FormularioTicket({ usuarioActual, onCrear, onCancelar })
     if (!form.descripcion.trim()) nuevos.descripcion = 'La descripción es obligatoria'
     if (!form.sede) nuevos.sede = 'Selecciona una sede'
     if (!form.area) nuevos.area = 'Selecciona un área'
-    if (!form.equipo) nuevos.equipo = 'Selecciona el tipo de equipo'
+    if (!form.equipo.trim()) nuevos.equipo = 'Indica el equipo o sistema'
     if (!form.solicitante.trim()) nuevos.solicitante = 'El nombre del solicitante es obligatorio'
     setErrores(nuevos)
     return Object.keys(nuevos).length === 0
@@ -44,38 +38,28 @@ export default function FormularioTicket({ usuarioActual, onCrear, onCancelar })
     <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onCancelar()}>
       <div className={styles.modal}>
         <div className={styles.encabezado}>
-          <h2 className={styles.titulo}>Nuevo ticket de mantenimiento</h2>
+          <div>
+            <h2 className={styles.titulo}>Crear nuevo ticket</h2>
+            <p className={styles.sub}>Registra una solicitud de atención, soporte o seguimiento.</p>
+          </div>
           <button className={styles.cerrar} onClick={onCancelar}>✕</button>
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.grupo}>
-            <label className={styles.label}>Título de la falla *</label>
-            <input
-              className={`input-base ${errores.titulo ? styles.inputError : ''}`}
-              placeholder="Descripción breve del problema…"
-              value={form.titulo}
-              onChange={(e) => set('titulo', e.target.value)}
-            />
-            {errores.titulo && <span className={styles.error}>{errores.titulo}</span>}
-          </div>
-
-          <div className={styles.grupo}>
-            <label className={styles.label}>Descripción detallada *</label>
-            <textarea
-              className={`input-base ${errores.descripcion ? styles.inputError : ''}`}
-              rows={4}
-              placeholder="Describe la falla con el mayor detalle posible: síntomas, cuándo ocurre, frecuencia…"
-              value={form.descripcion}
-              onChange={(e) => set('descripcion', e.target.value)}
-              style={{ resize: 'vertical' }}
-            />
-            {errores.descripcion && <span className={styles.error}>{errores.descripcion}</span>}
-          </div>
-
           <div className={styles.fila}>
             <div className={styles.grupo}>
-              <label className={styles.label}>Sede *</label>
+              <label className={styles.label}>Nombre del solicitante *</label>
+              <input
+                className={`input-base ${errores.solicitante ? styles.inputError : ''}`}
+                placeholder="Ej. Juan Pérez"
+                value={form.solicitante}
+                onChange={(e) => set('solicitante', e.target.value)}
+              />
+              {errores.solicitante && <span className={styles.error}>{errores.solicitante}</span>}
+            </div>
+
+            <div className={styles.grupo}>
+              <label className={styles.label}>Planta / sede *</label>
               <select
                 className={`input-base ${errores.sede ? styles.inputError : ''}`}
                 value={form.sede}
@@ -86,9 +70,11 @@ export default function FormularioTicket({ usuarioActual, onCrear, onCancelar })
               </select>
               {errores.sede && <span className={styles.error}>{errores.sede}</span>}
             </div>
+          </div>
 
+          <div className={styles.fila}>
             <div className={styles.grupo}>
-              <label className={styles.label}>Área *</label>
+              <label className={styles.label}>Área solicitante *</label>
               <select
                 className={`input-base ${errores.area ? styles.inputError : ''}`}
                 value={form.area}
@@ -99,48 +85,57 @@ export default function FormularioTicket({ usuarioActual, onCrear, onCancelar })
               </select>
               {errores.area && <span className={styles.error}>{errores.area}</span>}
             </div>
-          </div>
 
-          <div className={styles.fila}>
             <div className={styles.grupo}>
-              <label className={styles.label}>Tipo de equipo *</label>
+              <label className={styles.label}>Tipo</label>
               <select
-                className={`input-base ${errores.equipo ? styles.inputError : ''}`}
-                value={form.equipo}
-                onChange={(e) => set('equipo', e.target.value)}
+                className="input-base"
+                value={form.tipo}
+                onChange={(e) => set('tipo', e.target.value)}
               >
-                <option value="">Seleccionar…</option>
-                {TIPOS_EQUIPO.map((t) => <option key={t} value={t}>{t}</option>)}
+                {TIPOS_TICKET.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
-              {errores.equipo && <span className={styles.error}>{errores.equipo}</span>}
-            </div>
-
-            <div className={styles.grupo}>
-              <label className={styles.label}>Prioridad</label>
-              <div className={styles.prioridades}>
-                {Object.values(PRIORIDADES).map((p) => (
-                  <button
-                    type="button"
-                    key={p}
-                    className={`${styles.prioBtn} ${styles[`prio${p}`]} ${form.prioridad === p ? styles.prioBtnActivo : ''}`}
-                    onClick={() => set('prioridad', p)}
-                  >
-                    {p}
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
 
           <div className={styles.grupo}>
-            <label className={styles.label}>Nombre del solicitante *</label>
+            <label className={styles.label}>Título *</label>
             <input
-              className={`input-base ${errores.solicitante ? styles.inputError : ''}`}
-              value={form.solicitante}
-              onChange={(e) => set('solicitante', e.target.value)}
+              className={`input-base ${errores.titulo ? styles.inputError : ''}`}
+              placeholder="Ej. Paro por falla de mordaza"
+              value={form.titulo}
+              onChange={(e) => set('titulo', e.target.value)}
             />
-            {errores.solicitante && <span className={styles.error}>{errores.solicitante}</span>}
+            {errores.titulo && <span className={styles.error}>{errores.titulo}</span>}
           </div>
+
+          <div className={styles.grupo}>
+            <label className={styles.label}>Equipo / sistema *</label>
+            <input
+              className={`input-base ${errores.equipo ? styles.inputError : ''}`}
+              placeholder="Ej. Llenadora H-130-D"
+              value={form.equipo}
+              onChange={(e) => set('equipo', e.target.value)}
+            />
+            {errores.equipo && <span className={styles.error}>{errores.equipo}</span>}
+          </div>
+
+          <div className={styles.grupo}>
+            <label className={styles.label}>Descripción *</label>
+            <textarea
+              className={`input-base ${errores.descripcion ? styles.inputError : ''}`}
+              rows={4}
+              placeholder="Describe el problema, condición encontrada, evidencia y urgencia…"
+              value={form.descripcion}
+              onChange={(e) => set('descripcion', e.target.value)}
+              style={{ resize: 'vertical' }}
+            />
+            {errores.descripcion && <span className={styles.error}>{errores.descripcion}</span>}
+          </div>
+
+          <p className={styles.nota}>
+            La prioridad y fecha de compromiso serán asignadas por el coordinador.
+          </p>
 
           <div className={styles.acciones}>
             <button type="button" className="btn btn-secundario" onClick={onCancelar}>Cancelar</button>

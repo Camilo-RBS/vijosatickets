@@ -1,23 +1,33 @@
 import { NavLink } from 'react-router-dom'
-import { ROLES } from '../models/ticketModel'
 import styles from './Header.module.css'
 
-const ICONOS_ROL = {
-  [ROLES.SOLICITANTE]: '👤',
-  [ROLES.COORDINADOR]: '🔧',
-  [ROLES.ESPECIALISTA]: '⚙️',
-  [ROLES.ING_MEJORA]: '📊',
-}
-
-const TABS = [
-  { to: '/',            label: 'Vista general',    end: true },
-  { to: '/coordinador', label: 'Coordinador' },
-  { to: '/especialista',label: 'Especialista' },
-  { to: '/solicitante', label: 'Solicitante' },
-  { to: '/kpis',        label: 'Indicadores KPI' },
+const TABS_COORDINADOR = [
+  { to: '/',           label: 'Vista general', end: true },
+  { to: '/coordinador',label: 'Coordinador' },
+  { to: '/kpis',       label: 'Indicadores' },
+  { to: '/usuarios',   label: 'Usuarios' },
 ]
 
-export default function Header({ rolActual, usuarioActual, cambiarRol }) {
+const TABS_TECNICO = [
+  { to: '/',     label: 'Mi trabajo', end: true },
+  { to: '/kpis', label: 'Mis indicadores' },
+]
+
+const TABS_SOLICITANTE = [
+  { to: '/', label: 'Mis solicitudes', end: true },
+]
+
+const LABEL_ROL = {
+  coordinador: 'Coordinador',
+  tecnico: 'Técnico',
+  solicitante: 'Solicitante',
+}
+
+export default function Header({ currentUser, isCoordinador, isTecnico, isSolicitante, onLogout }) {
+  const tabs = isCoordinador ? TABS_COORDINADOR
+    : isTecnico ? TABS_TECNICO
+    : TABS_SOLICITANTE
+
   return (
     <header className={styles.header}>
       <div className={styles.top}>
@@ -29,26 +39,21 @@ export default function Header({ rolActual, usuarioActual, cambiarRol }) {
           </div>
         </div>
 
-        <div className={styles.rolSelector}>
-          <span className={styles.rolLabel}>Sesión como:</span>
-          <div className={styles.roles}>
-            {Object.values(ROLES).map((rol) => (
-              <button
-                key={rol}
-                className={`${styles.rolBtn} ${rolActual === rol ? styles.rolActivo : ''}`}
-                onClick={() => cambiarRol(rol)}
-                title={rol}
-              >
-                {ICONOS_ROL[rol]} {rol}
-              </button>
-            ))}
+        <div className={styles.sesion}>
+          <div className={styles.usuarioInfo}>
+            <span className={styles.usuarioNombre}>{currentUser.nombre}</span>
+            <span className={styles.rolBadge}>
+              {LABEL_ROL[currentUser.rol] || currentUser.rol}
+            </span>
           </div>
-          <span className={styles.usuario}>{usuarioActual}</span>
+          <button className={styles.logoutBtn} onClick={onLogout} title="Cerrar sesión">
+            Salir
+          </button>
         </div>
       </div>
 
       <nav className={styles.nav}>
-        {TABS.map((tab) => (
+        {tabs.map((tab) => (
           <NavLink
             key={tab.to}
             to={tab.to}

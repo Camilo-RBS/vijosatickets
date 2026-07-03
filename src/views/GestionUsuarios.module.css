@@ -1,0 +1,230 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titulo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 2px;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--texto-claro);
+}
+
+/* Secciones */
+.seccion {
+  padding: 20px 24px;
+}
+
+.seccionTitulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--primario);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vacio {
+  font-size: 13px;
+  color: var(--texto-claro);
+  padding: 12px 0;
+}
+
+/* Tabla */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabla th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-claro);
+  border-bottom: 2px solid var(--borde);
+}
+
+.tabla td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: middle;
+}
+
+.tabla tr:last-child td { border-bottom: none; }
+
+.filaInactiva td { opacity: 0.5; }
+
+.tdNombre { font-weight: 600; color: var(--texto); }
+.tdUsuario { font-family: monospace; font-size: 12px; color: var(--texto-suave); }
+
+.estadoBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.estadoActivo  { background: #dcfce7; color: #166534; }
+.estadoInactivo { background: #f1f5f9; color: #64748b; }
+
+.acciones {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal {
+  background: var(--superficie);
+  border-radius: var(--radio-lg);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.modalHeader h3 { font-size: 16px; font-weight: 700; color: var(--texto); }
+
+.cerrar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--texto-claro);
+  padding: 4px 8px;
+  border-radius: var(--radio);
+  transition: background 0.15s;
+}
+.cerrar:hover { background: var(--borde); }
+
+.modalForm {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ayuda {
+  font-size: 11px;
+  color: var(--texto-claro);
+  margin-top: 2px;
+}
+
+.errorMsg {
+  font-size: 13px;
+  color: var(--critica);
+  background: var(--critica-bg, #fef2f2);
+  padding: 8px 12px;
+  border-radius: var(--radio);
+  border: 1px solid #fecaca;
+}
+
+.modalBotones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Confirm */
+.confirmBox {
+  background: var(--superficie);
+  border-radius: var(--radio-lg);
+  padding: 28px 32px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.confirmTxt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+
+.confirmSub {
+  font-size: 13px;
+  color: var(--texto-claro);
+  margin-bottom: 24px;
+}
+
+.confirmBtns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}

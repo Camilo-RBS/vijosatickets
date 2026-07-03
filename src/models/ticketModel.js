@@ -1,18 +1,23 @@
 // ===== Modelo central del sistema de tickets Vijosa =====
 
 export const PRIORIDADES = {
-  ALTA: 'Alta',
-  MEDIA: 'Media',
+  SIN_ASIGNAR: 'Sin asignar',
   BAJA: 'Baja',
+  MEDIA: 'Media',
+  ALTA: 'Alta',
+  CRITICA: 'Crítica',
 }
 
 export const ESTADOS = {
   NUEVO: 'Nuevo',
+  EN_REVISION: 'En revisión',
   ASIGNADO: 'Asignado',
   EN_PROCESO: 'En proceso',
-  PENDIENTE_CIERRE: 'Pendiente cierre',
+  EN_ESPERA: 'En espera',
+  REACTIVADO: 'Reactivado',
+  PENDIENTE_CALIFICACION: 'Pendiente de calificación',
   CERRADO: 'Cerrado',
-  REABIERTO: 'Reabierto',
+  CANCELADO: 'Cancelado',
 }
 
 export const ROLES = {
@@ -22,107 +27,143 @@ export const ROLES = {
   ING_MEJORA: 'Ing. Mejora',
 }
 
+// Sedes reales de Laboratorios Vijosa
 export const SEDES = [
-  'VIJOSA Merlot',
-  'VIJOSA Norte',
-  'VIJOSA Sur',
-  'VIJOSA Central',
+  'VIJOSA Merliot',
+  'VIJOSA MEGAPLANTA',
+  'VIJOSA Antiguo Cuscatlán',
+  'VIJOSA Soyapango',
+  'Planta Piloto',
+  'Oficinas Administrativas',
 ]
 
+// Áreas reales de Vijosa
 export const AREAS = [
   'Producción',
+  'Ingeniería de Planta',
+  'Confiabilidad',
   'Calidad',
-  'Logística',
-  'Mantenimiento',
-  'Administración',
+  'Validaciones',
+  'Servicios Generales',
+  'Almacén',
 ]
 
-export const TIPOS_EQUIPO = [
-  'Llenadora',
-  'Mezcladora',
-  'Compresor',
-  'Banda transportadora',
-  'Caldera',
-  'Sistema neumático',
-  'Panel eléctrico',
-  'Otro',
+// Tipos de solicitud
+export const TIPOS_TICKET = [
+  'Correctivo',
+  'Preventivo',
+  'Calibración',
+  'Calificación',
+  'Soporte operativo',
+  'Infraestructura',
+  'Mejora',
+  'Análisis de falla',
 ]
 
+// Especialistas reales de Vijosa
 export const ESPECIALISTAS = [
+  'Carlos Bonilla',
+  'César Hernández',
+  'José Trejo',
   'Mecánico de línea',
-  'Electricista industrial',
-  'Técnico neumático',
-  'Técnico hidráulico',
+  'Técnico de mantenimiento',
+  'Electricista',
+  'Instrumentista',
+  'Especialista de validaciones',
+  'Proveedor externo',
 ]
 
-// Flujo de estados permitidos por rol
-export const TRANSICIONES = {
-  [ROLES.COORDINADOR]: {
-    [ESTADOS.NUEVO]: ESTADOS.ASIGNADO,
-    [ESTADOS.PENDIENTE_CIERRE]: ESTADOS.CERRADO,
-    [ESTADOS.REABIERTO]: ESTADOS.ASIGNADO,
-  },
-  [ROLES.ESPECIALISTA]: {
-    [ESTADOS.ASIGNADO]: ESTADOS.EN_PROCESO,
-    [ESTADOS.EN_PROCESO]: ESTADOS.PENDIENTE_CIERRE,
-  },
-}
-
-// Colores por estado (clase CSS)
+// Clases CSS por estado
 export const CLASE_ESTADO = {
   [ESTADOS.NUEVO]: 'badge-nuevo',
+  [ESTADOS.EN_REVISION]: 'badge-revision',
   [ESTADOS.ASIGNADO]: 'badge-asignado',
   [ESTADOS.EN_PROCESO]: 'badge-proceso',
-  [ESTADOS.PENDIENTE_CIERRE]: 'badge-pendiente',
+  [ESTADOS.EN_ESPERA]: 'badge-espera',
+  [ESTADOS.REACTIVADO]: 'badge-reactivado',
+  [ESTADOS.PENDIENTE_CALIFICACION]: 'badge-pendiente',
   [ESTADOS.CERRADO]: 'badge-cerrado',
-  [ESTADOS.REABIERTO]: 'badge-reabierto',
+  [ESTADOS.CANCELADO]: 'badge-cancelado',
 }
 
+// Clases CSS por prioridad
 export const CLASE_PRIORIDAD = {
-  [PRIORIDADES.ALTA]: 'badge-alta',
-  [PRIORIDADES.MEDIA]: 'badge-media',
+  [PRIORIDADES.SIN_ASIGNAR]: 'badge-sin-asignar',
   [PRIORIDADES.BAJA]: 'badge-baja',
+  [PRIORIDADES.MEDIA]: 'badge-media',
+  [PRIORIDADES.ALTA]: 'badge-alta',
+  [PRIORIDADES.CRITICA]: 'badge-critica',
 }
 
-// Generar código de ticket con formato TK-XXXX
+// Estados que el especialista puede manejar
+export const ESTADOS_ESPECIALISTA = [
+  ESTADOS.ASIGNADO,
+  ESTADOS.EN_PROCESO,
+  ESTADOS.EN_ESPERA,
+  ESTADOS.REACTIVADO,
+]
+
+// Calcular fecha de compromiso según prioridad (SLA)
+export const calcularCompromiso = (prioridad) => {
+  const ahora = new Date()
+  const d = new Date(ahora)
+  if (prioridad === PRIORIDADES.CRITICA) d.setHours(d.getHours() + 2)
+  else if (prioridad === PRIORIDADES.ALTA) d.setHours(d.getHours() + 6)
+  else if (prioridad === PRIORIDADES.MEDIA) d.setDate(d.getDate() + 1)
+  else d.setDate(d.getDate() + 3)
+  return formatFecha(d)
+}
+
+// Código con formato TK-XXXX
 export const generarCodigo = (id) => `TK-${String(id).padStart(4, '0')}`
 
+// Formatear fecha como YYYY-MM-DD HH:mm
+export const formatFecha = (fecha) => {
+  if (!fecha) return '—'
+  if (typeof fecha === 'string') return fecha
+  const y = fecha.getFullYear()
+  const m = String(fecha.getMonth() + 1).padStart(2, '0')
+  const d = String(fecha.getDate()).padStart(2, '0')
+  const h = String(fecha.getHours()).padStart(2, '0')
+  const min = String(fecha.getMinutes()).padStart(2, '0')
+  return `${y}-${m}-${d} ${h}:${min}`
+}
+
+// Días transcurridos desde una fecha
+export const diasDesde = (fechaStr) => {
+  if (!fechaStr || fechaStr === '—') return 0
+  const fecha = new Date(String(fechaStr).replace(' ', 'T'))
+  return Math.floor((Date.now() - fecha) / 86400000)
+}
+
+// Verificar si un ticket está vencido (abierto y pasó su compromiso)
+export const estaVencido = (ticket) => {
+  if (!ticket.compromiso || ticket.compromiso === '—') return false
+  if ([ESTADOS.CERRADO, ESTADOS.CANCELADO].includes(ticket.estado)) return false
+  return new Date(String(ticket.compromiso).replace(' ', 'T')) < new Date()
+}
+
 // Fábrica de ticket vacío
-export const crearTicket = ({ titulo, descripcion, prioridad, sede, area, equipo, solicitante }) => ({
+export const crearTicket = ({ titulo, descripcion, sede, area, equipo, tipo, solicitante }) => ({
   id: null,
   codigo: null,
   titulo,
   descripcion,
-  prioridad,
   sede,
   area,
   equipo,
+  tipo,
   solicitante,
-  especialista: null,
+  prioridad: PRIORIDADES.SIN_ASIGNAR,
   estado: ESTADOS.NUEVO,
-  evidencia: null,
-  notaCierre: null,
-  calificacion: null,
-  fechaCreacion: new Date().toISOString(),
+  especialista: null,
   fechaAsignacion: null,
+  compromiso: null,
+  resultadoTecnico: null,
+  fechaTerminado: null,
+  ponderacion: null,
+  comentarioCalificacion: null,
   fechaCierre: null,
-  historial: [],
+  contadoresEstado: { [ESTADOS.NUEVO]: 1 },
+  historicoEventos: [],
 })
-
-// Formatear fecha legible
-export const formatFecha = (isoString) => {
-  if (!isoString) return '—'
-  return new Date(isoString).toLocaleDateString('es-CO', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
-
-// Dias transcurridos desde una fecha
-export const diasDesde = (isoString) => {
-  if (!isoString) return 0
-  return Math.floor((Date.now() - new Date(isoString)) / 86400000)
-}

@@ -1,12 +1,25 @@
 .detalle {
-  padding: 20px;
-  overflow-y: auto;
-  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.detalle::-webkit-scrollbar { width: 4px; }
-.detalle::-webkit-scrollbar-track { background: transparent; }
-.detalle::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 4px; }
+.header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.headerTitulo {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.cuerpo {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
 
 .vacio {
   display: flex;
@@ -14,33 +27,38 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  gap: 10px;
   color: var(--texto-claro);
+  gap: 10px;
 }
-.vacio span { font-size: 40px; }
-.vacio p { font-size: 14px; }
+.vacio span { font-size: 36px; }
+.vacio p { font-size: 13px; }
 
-.encabezado { margin-bottom: 4px; }
-
-.codigoBadges {
+/* Badges */
+.badges {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
 
 .codigo {
   font-size: 11px;
   font-weight: 700;
-  color: var(--texto-claro);
+  color: var(--texto-suave);
   letter-spacing: 0.06em;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
+/* Título y descripción */
 .titulo {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--texto);
-  line-height: 1.3;
+  line-height: 1.35;
   margin-bottom: 6px;
 }
 
@@ -48,101 +66,129 @@
   font-size: 13px;
   color: var(--texto-suave);
   line-height: 1.55;
+  white-space: pre-line;
 }
 
 .divider {
   height: 1px;
   background: var(--borde);
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
-.grilla {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 16px;
-}
-
-.campo { display: flex; flex-direction: column; gap: 2px; }
-.campoLabel { font-size: 10px; font-weight: 600; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 0.06em; }
-.campoValor { font-size: 13px; color: var(--texto); }
-
-.notaCierre {
-  background: var(--fondo);
-  border-radius: var(--radio);
-  padding: 12px 14px;
+/* Campos label: valor en filas */
+.campos {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-.notaLabel { font-size: 11px; font-weight: 600; color: var(--texto-suave); }
-.notaCierre p { font-size: 13px; color: var(--texto); line-height: 1.5; }
-.evidenciaTag {
-  display: inline-flex;
-  background: #e0f2fe;
-  color: var(--estado-asignado);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 3px 8px;
-  border-radius: 4px;
-  width: fit-content;
 }
 
-.calificacion {
-  font-size: 18px;
+.campo {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--borde);
 }
-.calificacion span { font-size: 13px; color: var(--texto-suave); }
+.campo:last-child { border-bottom: none; }
 
-/* Acciones */
+.campoLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+  min-width: 130px;
+  flex-shrink: 0;
+}
+
+.campoValor {
+  font-size: 13px;
+  color: var(--texto-suave);
+  flex: 1;
+}
+
+/* Resultado técnico */
+.bloque { display: flex; flex-direction: column; gap: 5px; }
+.bloqueLabel { font-size: 12px; font-weight: 600; color: var(--texto-suave); }
+.bloqueTexto {
+  font-size: 13px;
+  color: var(--texto);
+  background: var(--fondo);
+  border-radius: var(--radio);
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+/* Calificación */
+.calificacion { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.estrellas { font-size: 16px; color: #f59e0b; }
+.calNum { font-size: 13px; font-weight: 600; color: var(--texto); }
+.calComentario { font-size: 12px; color: var(--texto-suave); font-style: italic; width: 100%; }
+
+/* Acciones por rol */
 .accion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   background: var(--fondo);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   padding: 14px;
   margin-bottom: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
 .accionLabel {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--texto-suave);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
-.accionFila {
+.accionSub {
+  font-size: 12px;
+  color: var(--texto-claro);
+  margin-top: -6px;
+}
+
+.accionBotones {
   display: flex;
   gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
 }
+.accionBotones .input-base, .accionBotones select { flex: 1; }
 
-.estrellas { display: flex; gap: 4px; }
+/* Estrellas interactivas */
+.estrellasBtns { display: flex; gap: 4px; }
 .estrella {
-  font-size: 24px;
-  color: var(--borde);
+  font-size: 26px;
+  color: #d0d5dd;
   background: transparent;
-  transition: color 0.1s;
+  border: none;
+  cursor: pointer;
+  transition: color 0.1s, transform 0.1s;
 }
-.estrella:hover, .estrellaActiva { color: #f59e0b; }
+.estrella:hover { transform: scale(1.15); }
+.estrellaActiva { color: #f59e0b; }
+
+/* Botones generales */
+.botonesGen {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
 
 /* Historial */
-.historial { padding-bottom: 8px; }
-.historialTitulo { font-size: 11px; font-weight: 700; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+.historial { display: flex; flex-direction: column; gap: 6px; }
+.historialTitulo { font-size: 11px; font-weight: 700; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
 
-.timeline { display: flex; flex-direction: column; gap: 0; }
+.timeline { display: flex; flex-direction: column; }
 
 .entrada {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   position: relative;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
 }
+
 .entrada::before {
   content: '';
   position: absolute;
@@ -153,6 +199,7 @@
   background: var(--borde);
 }
 .entrada:last-child::before { display: none; }
+.entrada:last-child { padding-bottom: 0; }
 
 .dot {
   width: 11px;
@@ -166,5 +213,5 @@
 }
 
 .entradaInfo { display: flex; flex-direction: column; gap: 1px; }
-.entradaAccion { font-size: 13px; color: var(--texto); font-weight: 500; }
+.entradaAccion { font-size: 13px; font-weight: 600; color: var(--texto); }
 .entradaMeta { font-size: 11px; color: var(--texto-claro); }

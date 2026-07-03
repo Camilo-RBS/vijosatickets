@@ -1,104 +1,111 @@
 import { useState } from 'react'
-import { ESTADOS, CLASE_ESTADO, CLASE_PRIORIDAD, ESPECIALISTAS, diasDesde } from '../models/ticketModel'
+import { ESTADOS, CLASE_ESTADO, CLASE_PRIORIDAD, ESPECIALISTAS, PRIORIDADES, diasDesde, estaVencido } from '../models/ticketModel'
 import DetalleTicket from '../components/DetalleTicket'
 import styles from './VentanaCoordinador.module.css'
 
-const SECCIONES = [
-  { id: 'pendientes', label: 'Por asignar', estado: ESTADOS.NUEVO, color: 'var(--estado-nuevo)' },
-  { id: 'reabiertos', label: 'Reabiertos', estado: ESTADOS.REABIERTO, color: 'var(--alta)' },
-  { id: 'proceso', label: 'En proceso', estado: ESTADOS.EN_PROCESO, color: 'var(--estado-proceso)' },
-  { id: 'cierre', label: 'Pendientes cierre', estado: ESTADOS.PENDIENTE_CIERRE, color: 'var(--estado-pendiente)' },
+const TABS = [
+  { id: 'asignar', label: 'Por asignar', estados: [ESTADOS.NUEVO, ESTADOS.EN_REVISION] },
+  { id: 'reactivados', label: 'Reactivados', estados: [ESTADOS.REACTIVADO] },
+  { id: 'gestion', label: 'En gestión', estados: [ESTADOS.ASIGNADO, ESTADOS.EN_PROCESO, ESTADOS.EN_ESPERA] },
+  { id: 'pendientes', label: 'Pend. calificación', estados: [ESTADOS.PENDIENTE_CALIFICACION] },
+  { id: 'cerrados', label: 'Cerrados', estados: [ESTADOS.CERRADO, ESTADOS.CANCELADO] },
 ]
 
-const FilaTicket = ({ ticket, onClick }) => {
-  const dias = diasDesde(ticket.fechaCreacion)
+const FilaTicket = ({ ticket, activo, onClick }) => {
+  const vencido = estaVencido(ticket)
+  const dias = diasDesde(ticket.fecha)
   return (
-    <div className={`${styles.fila} ${dias > 5 ? styles.filaAlerta : ''}`} onClick={() => onClick(ticket)}>
-      <span className={styles.codigo}>{ticket.codigo}</span>
-      <div className={styles.filaInfo}>
-        <span className={styles.filaTitulo}>{ticket.titulo}</span>
-        <span className={styles.filaMeta}>{ticket.sede} · {ticket.area}</span>
+    <div
+      className={`${styles.fila} ${activo ? styles.filaActiva : ''} ${vencido ? styles.filaVencida : ''}`}
+      onClick={() => onClick(ticket)}
+    >
+      <div className={styles.filaIzq}>
+        <span className={styles.filaCode}>{ticket.codigo}</span>
+        <div className={styles.filaTextos}>
+          <span className={styles.filaTitulo}>{ticket.titulo}</span>
+          <span className={styles.filaMeta}>{ticket.sede} · {ticket.area}</span>
+        </div>
       </div>
-      <span className={`badge ${CLASE_PRIORIDAD[ticket.prioridad]}`}>{ticket.prioridad}</span>
-      <span className={styles.filaDias} title="Días desde creación">{dias}d</span>
-      {ticket.especialista
-        ? <span className={styles.especialistaTag}>{ticket.especialista}</span>
-        : <span className={styles.sinAsignar}>Sin asignar</span>
-      }
+      <div className={styles.filaDer}>
+        <span className={`badge ${CLASE_PRIORIDAD[ticket.prioridad]}`}>{ticket.prioridad}</span>
+        <span className={`badge ${CLASE_ESTADO[ticket.estado]}`}>{ticket.estado}</span>
+        {ticket.especialista
+          ? <span className={styles.esp}>{ticket.especialista}</span>
+          : <span className={styles.sinEsp}>Sin asignar</span>}
+        <span className={`${styles.dias} ${dias > 3 ? styles.diasAlerta : ''}`}>{dias === 0 ? 'Hoy' : `${dias}d`}</span>
+        {vencido && <span className={styles.vencidoTag}>⚠</span>}
+      </div>
     </div>
   )
 }
 
 export default function VentanaCoordinador({ vm, usuarioActual }) {
-  const [seccionActiva, setSeccionActiva] = useState('pendientes')
+  const [tabActiva, setTabActiva] = useState('asignar')
   const [ticketActivo, setTicketActivo] = useState(null)
 
-  const seccion = SECCIONES.find((s) => s.id === seccionActiva)
-  const ticketsFiltrados = vm.tickets.filter((t) => t.estado === seccion.estado)
+  const tab = TABS.find((t) => t.id === tabActiva)
+  const ticketsFiltrados = vm.tickets.filter((t) => tab.estados.includes(t.estado))
+  const ticketActualizado = ticketActivo ? vm.tickets.find((t) => t.id === ticketActivo.id) : null
 
-  const cerrarDetalle = () => setTicketActivo(null)
+  const handleSeleccionar = (ticket) => setTicketActivo(ticket)
+  const handleEliminar = (id) => { vm.eliminarTicket(id); setTicketActivo(null) }
 
   return (
     <div className={styles.pagina}>
       <div className={styles.encabezado}>
-        <h2 className={styles.titulo}>Panel del Coordinador</h2>
-        <p className={styles.sub}>Asigna, revisa y autoriza el cierre de tickets</p>
+        <div>
+          <h2 className={styles.titulo}>Panel del Coordinador</h2>
+          <p className={styles.sub}>Asigna especialistas, prioridades y supervisa el avance</p>
+        </div>
       </div>
 
-      {/* Tabs de sección */}
+      {/* Tabs */}
       <div className={styles.tabs}>
-        {SECCIONES.map((s) => {
-          const count = vm.tickets.filter((t) => t.estado === s.estado).length
+        {TABS.map((t) => {
+          const count = vm.tickets.filter((tk) => t.estados.includes(tk.estado)).length
           return (
             <button
-              key={s.id}
-              className={`${styles.tab} ${seccionActiva === s.id ? styles.tabActivo : ''}`}
-              onClick={() => setSeccionActiva(s.id)}
-              style={seccionActiva === s.id ? { borderBottomColor: s.color } : {}}
+              key={t.id}
+              className={`${styles.tab} ${tabActiva === t.id ? styles.tabActivo : ''}`}
+              onClick={() => { setTabActiva(t.id); setTicketActivo(null) }}
             >
-              {s.label}
-              <span className={styles.tabCount} style={{ background: count > 0 ? s.color : 'var(--borde)', color: count > 0 ? '#fff' : 'var(--texto-claro)' }}>
-                {count}
-              </span>
+              {t.label}
+              {count > 0 && <span className={styles.tabBadge}>{count}</span>}
             </button>
           )
         })}
       </div>
 
-      <div className={styles.contenido}>
+      <div className={styles.split}>
         {/* Lista */}
         <div className={`card ${styles.lista}`}>
           {ticketsFiltrados.length === 0 ? (
             <div className="estado-vacio">
               <span>✅</span>
-              <p>No hay tickets en esta categoría</p>
+              <p>Sin tickets en esta categoría</p>
             </div>
           ) : (
             ticketsFiltrados.map((t) => (
               <FilaTicket
                 key={t.id}
                 ticket={t}
-                onClick={(ticket) => setTicketActivo(ticket)}
+                activo={ticketActivo?.id === t.id}
+                onClick={handleSeleccionar}
               />
             ))
           )}
         </div>
 
         {/* Detalle lateral */}
-        {ticketActivo && (
-          <div className={`card ${styles.detalle}`}>
-            <div className={styles.detalleHeader}>
-              <span className={styles.detalleTitle}>{ticketActivo.codigo}</span>
-              <button className={styles.cerrar} onClick={cerrarDetalle}>✕</button>
-            </div>
-            <DetalleTicket
-              ticket={vm.tickets.find((t) => t.id === ticketActivo.id) || ticketActivo}
-              rol="Coordinador"
-              usuarioActual={usuarioActual}
-              vm={{ ...vm, seleccionar: setTicketActivo }}
-            />
-          </div>
-        )}
+        <div className={`card ${styles.detalle}`}>
+          <DetalleTicket
+            ticket={ticketActualizado || ticketActivo}
+            rol="Coordinador"
+            usuarioActual={usuarioActual}
+            vm={vm}
+            onEliminar={handleEliminar}
+          />
+        </div>
       </div>
     </div>
   )

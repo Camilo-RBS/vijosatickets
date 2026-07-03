@@ -11,25 +11,33 @@
   --texto-suave: #5c6f80;
   --texto-claro: #8fa0b0;
 
-  --alta: #dc2626;
-  --alta-bg: #fef2f2;
-  --media: #d97706;
-  --media-bg: #fffbeb;
-  --baja: #059669;
-  --baja-bg: #f0fdf4;
+  --critica: #b42318;
+  --critica-bg: #fef2f2;
+  --alta: #b54708;
+  --alta-bg: #fff7ed;
+  --media: #175cd3;
+  --media-bg: #eff6ff;
+  --baja: #475467;
+  --baja-bg: #f9fafb;
 
-  --estado-nuevo: #6366f1;
-  --estado-nuevo-bg: #eef2ff;
-  --estado-asignado: #0284c7;
-  --estado-asignado-bg: #e0f2fe;
-  --estado-proceso: #d97706;
-  --estado-proceso-bg: #fffbeb;
-  --estado-pendiente: #7c3aed;
+  --estado-nuevo: #175cd3;
+  --estado-nuevo-bg: #eff6ff;
+  --estado-revision: #6941c6;
+  --estado-revision-bg: #f5f3ff;
+  --estado-asignado: #3538cd;
+  --estado-asignado-bg: #eef4ff;
+  --estado-proceso: #b54708;
+  --estado-proceso-bg: #fff7ed;
+  --estado-espera: #93370d;
+  --estado-espera-bg: #fffbeb;
+  --estado-reactivado: #0e9384;
+  --estado-reactivado-bg: #f0fdfa;
+  --estado-pendiente: #6941c6;
   --estado-pendiente-bg: #f5f3ff;
-  --estado-cerrado: #059669;
-  --estado-cerrado-bg: #f0fdf4;
-  --estado-reabierto: #dc2626;
-  --estado-reabierto-bg: #fef2f2;
+  --estado-cerrado: #0f8a5f;
+  --estado-cerrado-bg: #ecfdf3;
+  --estado-cancelado: #b42318;
+  --estado-cancelado-bg: #fef2f2;
 
   --sombra-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
   --sombra: 0 4px 12px rgba(0,0,0,0.08);
@@ -117,16 +125,23 @@ input, select, textarea {
   letter-spacing: 0.02em;
 }
 
-.badge-alta { background: var(--alta-bg); color: var(--alta); }
-.badge-media { background: var(--media-bg); color: var(--media); }
-.badge-baja { background: var(--baja-bg); color: var(--baja); }
+/* Prioridad */
+.badge-sin-asignar { background: #f9fafb; color: #475467; border: 1px solid #d0d5dd; }
+.badge-baja { background: var(--baja-bg); color: var(--baja); border: 1px solid #d0d5dd; }
+.badge-media { background: var(--media-bg); color: var(--media); border: 1px solid #bcd7ff; }
+.badge-alta { background: var(--alta-bg); color: var(--alta); border: 1px solid #fed7aa; }
+.badge-critica { background: var(--critica-bg); color: var(--critica); border: 1px solid #fecaca; }
 
+/* Estado */
 .badge-nuevo { background: var(--estado-nuevo-bg); color: var(--estado-nuevo); }
+.badge-revision { background: var(--estado-revision-bg); color: var(--estado-revision); }
 .badge-asignado { background: var(--estado-asignado-bg); color: var(--estado-asignado); }
 .badge-proceso { background: var(--estado-proceso-bg); color: var(--estado-proceso); }
+.badge-espera { background: var(--estado-espera-bg); color: var(--estado-espera); }
+.badge-reactivado { background: var(--estado-reactivado-bg); color: var(--estado-reactivado); }
 .badge-pendiente { background: var(--estado-pendiente-bg); color: var(--estado-pendiente); }
 .badge-cerrado { background: var(--estado-cerrado-bg); color: var(--estado-cerrado); }
-.badge-reabierto { background: var(--estado-reabierto-bg); color: var(--estado-reabierto); }
+.badge-cancelado { background: var(--estado-cancelado-bg); color: var(--estado-cancelado); }
 
 /* ===== Inputs ===== */
 .input-base {

@@ -2,8 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  height: 100%;
-  overflow-y: auto;
   padding-bottom: 24px;
 }
 
@@ -14,9 +12,11 @@
 /* KPI Cards */
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
 }
+
+.kpiAlert { border-color: var(--critica) !important; }
 
 .kpiCard {
   padding: 18px 16px;
@@ -117,7 +117,21 @@
 .tableBase tr:last-child td { border-bottom: none; }
 .tableBase tr:hover td { background: var(--fondo); }
 
-@media (max-width: 1100px) {
+.tablaVacio { font-size: 12px; color: var(--texto-claro); padding: 12px 0; }
+.tdEsp { font-weight: 600; color: var(--texto); }
+.tdCode { font-size: 11px; font-weight: 700; color: var(--texto-claro); letter-spacing: 0.05em; }
+.tdFecha { font-size: 11px; color: var(--texto-claro); white-space: nowrap; }
+.tdMotivo { font-size: 12px; color: var(--texto-suave); }
+.pct { font-size: 12px; font-weight: 600; color: var(--secundario); }
+.pctAlto { color: var(--critica); }
+.rating { font-size: 12px; color: #f59e0b; font-weight: 600; }
+
+@media (max-width: 1200px) {
+  .kpiGrid { grid-template-columns: repeat(3, 1fr); }
+  .graficas { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
   .kpiGrid { grid-template-columns: repeat(2, 1fr); }
   .graficas { grid-template-columns: 1fr; }
 }

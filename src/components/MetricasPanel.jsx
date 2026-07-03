@@ -17,9 +17,11 @@ export default function MetricasPanel({ kpis }) {
       <div className={styles.divisor} />
       <Metrica label="En proceso" valor={kpis.enProceso} color="var(--estado-proceso)" />
       <div className={styles.divisor} />
-      <Metrica label="Pendientes de cierre" valor={kpis.pendientesCierre} color="var(--estado-pendiente)" />
+      <Metrica label="Pendientes calificación" valor={kpis.pendientesCalif} color="var(--estado-pendiente)" />
       <div className={styles.divisor} />
-      <Metrica label="Histórico reabiertos" valor={kpis.reabiertos} color="var(--alta)" />
+      <Metrica label="Vencidos" valor={kpis.vencidos} color={kpis.vencidos > 0 ? 'var(--critica)' : 'var(--texto-claro)'} />
+      <div className={styles.divisor} />
+      <Metrica label="Reabiertos (histórico)" valor={kpis.reabiertos} color="var(--alta)" />
       <div className={styles.divisor} />
       <Metrica label="Cerrados" valor={kpis.cerrados} color="var(--baja)" />
     </div>

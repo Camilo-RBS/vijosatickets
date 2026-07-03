@@ -1,71 +1,120 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './viewmodels/useAuth'
+import { useUsers } from './viewmodels/useUsers'
 import { useTickets } from './viewmodels/useTickets'
 import { useKPIs } from './viewmodels/useKPIs'
-import { useRol } from './viewmodels/useRol'
 import Header from './components/Header'
+import LoginPage from './views/LoginPage'
 import VistaGeneral from './views/VistaGeneral'
-import VentanaSolicitante from './views/VentanaSolicitante'
 import VentanaCoordinador from './views/VentanaCoordinador'
 import VentanaEspecialista from './views/VentanaEspecialista'
+import VentanaSolicitante from './views/VentanaSolicitante'
 import IndicadoresKPI from './views/IndicadoresKPI'
+import GestionUsuarios from './views/GestionUsuarios'
 import styles from './App.module.css'
 
 export default function App() {
+  const auth = useAuth()
+  const usersVM = useUsers()
   const vm = useTickets()
-  const kpis = useKPIs(vm.tickets)
-  const { rolActual, usuarioActual, cambiarRol } = useRol()
+
+  // KPIs globales (para coordinador)
+  const kpisGlobal = useKPIs(vm.tickets)
+
+  // KPIs personales (para técnico — filtrado por su especialista)
+  const ticketsPropios = (auth.isTecnico && auth.currentUser?.especialista)
+    ? vm.tickets.filter((t) => t.especialista === auth.currentUser.especialista)
+    : []
+  const kpisPersonales = useKPIs(ticketsPropios)
+
+  if (!auth.currentUser) {
+    return <LoginPage onLogin={auth.login} />
+  }
+
+  const { isCoordinador, isTecnico, isSolicitante, currentUser } = auth
 
   return (
     <div className={styles.app}>
       <Header
-        rolActual={rolActual}
-        usuarioActual={usuarioActual}
-        cambiarRol={cambiarRol}
+        currentUser={currentUser}
+        isCoordinador={isCoordinador}
+        isTecnico={isTecnico}
+        isSolicitante={isSolicitante}
+        onLogout={auth.logout}
       />
       <main className={styles.main}>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <VistaGeneral
-                vm={vm}
-                kpis={kpis}
-                rol={rolActual}
-                usuarioActual={usuarioActual}
+          {isCoordinador && (
+            <>
+              <Route
+                path="/"
+                element={
+                  <VistaGeneral
+                    vm={vm}
+                    kpis={kpisGlobal}
+                    rol="Coordinador"
+                    usuarioActual={currentUser.nombre}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/coordinador"
-            element={
-              <VentanaCoordinador
-                vm={vm}
-                usuarioActual={usuarioActual}
+              <Route
+                path="/coordinador"
+                element={
+                  <VentanaCoordinador
+                    vm={vm}
+                    usuarioActual={currentUser.nombre}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/especialista"
-            element={
-              <VentanaEspecialista
-                vm={vm}
-                usuarioActual={usuarioActual}
+              <Route
+                path="/kpis"
+                element={<IndicadoresKPI kpis={kpisGlobal} rol="coordinador" />}
               />
-            }
-          />
-          <Route
-            path="/solicitante"
-            element={
-              <VentanaSolicitante
-                vm={vm}
-                usuarioActual={usuarioActual}
+              <Route
+                path="/usuarios"
+                element={<GestionUsuarios usersVM={usersVM} />}
               />
-            }
-          />
-          <Route
-            path="/kpis"
-            element={<IndicadoresKPI kpis={kpis} />}
-          />
+            </>
+          )}
+
+          {isTecnico && (
+            <>
+              <Route
+                path="/"
+                element={
+                  <VentanaEspecialista
+                    vm={vm}
+                    usuarioActual={currentUser.nombre}
+                    especialistaFijo={currentUser.especialista}
+                  />
+                }
+              />
+              <Route
+                path="/kpis"
+                element={
+                  <IndicadoresKPI
+                    kpis={kpisPersonales}
+                    rol="tecnico"
+                    especialistaActual={currentUser.especialista}
+                    ticketsPropios={ticketsPropios}
+                  />
+                }
+              />
+            </>
+          )}
+
+          {isSolicitante && (
+            <Route
+              path="/"
+              element={
+                <VentanaSolicitante
+                  vm={vm}
+                  usuarioActual={currentUser.nombre}
+                />
+              }
+            />
+          )}
+
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
